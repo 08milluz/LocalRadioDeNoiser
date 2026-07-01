@@ -260,8 +260,13 @@ QString AudioController::streamingStatusMessage() const
         return QStringLiteral("Streaming audio");
     }
 
-    if (!m_noiseReducer || !m_noiseReducer->supportsFormat(m_format)) {
-        return QStringLiteral("Streaming audio; selected noise reducer does not support the active format.");
+    if (!m_noiseReducer) {
+        return QStringLiteral("Streaming audio; selected noise reducer is unavailable.");
+    }
+
+    if (!m_noiseReducer->supportsFormat(m_format)) {
+        return QStringLiteral("Streaming audio; %1 is unavailable for the active stream. %2")
+            .arg(m_noiseReducer->displayName(), m_noiseReducer->description());
     }
 
     return QStringLiteral("Streaming audio with noise reduction");

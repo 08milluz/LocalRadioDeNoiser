@@ -2,6 +2,14 @@
 
 Qt 6 desktop application scaffold for low-latency RF audio denoising.
 
+## License
+
+This project source code is licensed under the MIT License. See
+[LICENSE](C:\Users\edroc\Documents\Denoise RF Signal App\LICENSE:1).
+
+Third-party license and redistribution notes are collected in
+[THIRD_PARTY_NOTICES.md](C:\Users\edroc\Documents\Denoise RF Signal App\THIRD_PARTY_NOTICES.md:1).
+
 The first pass provides:
 
 - Audio input selection through Qt Multimedia.
@@ -11,8 +19,16 @@ The first pass provides:
 - A model selector wired through a small processor factory.
 - A denoiser interface with a bypass implementation.
 - Local RNNoise speech denoising for human voice audio.
+- Low-compute SpeexDSP noise suppression as a non-AI option.
+- DeepFilterNet and DeepFilterNet3 entries for future runtime integration.
 
 RNNoise support is enabled by default. CMake downloads the pinned RNNoise source and default model into the build directory, then compiles them into the app as a static library.
+
+SpeexDSP support is enabled by default. CMake downloads the pinned SpeexDSP source and compiles the preprocessor/noise suppressor into the app as a static library.
+
+DeepFilterNet and DeepFilterNet3 are visible in the model selector, but this build does not yet include a real-time runtime adapter for them. The upstream project currently documents `deep-filter` as a file-based command and LADSPA/PipeWire integration for real-time Linux use, so the app reports those models as unavailable for the active stream until we add a packaged cross-platform runtime path.
+
+RFWhisper is not included as a dependency because the upstream project is GPLv3. Keeping this project MIT-compatible means we should not directly copy or link RFWhisper code into this app.
 
 The model selector remains available while streaming. Changing the selected model automatically stops the current stream, switches the processor, and resumes with the same input and output devices.
 
@@ -75,9 +91,12 @@ If the selected devices do not share that format, the audio controller falls bac
 
 The denoiser API is defined in `src/denoise/INoiseReducer.h`. Add new processors to `src/denoise/NoiseReducerFactory.cpp` so they appear in the model selector. Implementations should do all model loading outside the live `process()` callback and keep callback work bounded and allocation-light.
 
-To build without RNNoise:
+To build without RNNoise or SpeexDSP:
 
 ```powershell
 cmake -S . -B build-no-rnnoise -DDENOISE_ENABLE_RNNOISE=OFF
 cmake --build build-no-rnnoise
+
+cmake -S . -B build-no-speexdsp -DDENOISE_ENABLE_SPEEXDSP=OFF
+cmake --build build-no-speexdsp
 ```
