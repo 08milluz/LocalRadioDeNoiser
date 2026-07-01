@@ -1,0 +1,128 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "description": "Debug build using the default CMake generator or the VS Code selected kit.",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "description": "Optimized release build using the default CMake generator or the VS Code selected kit.",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "debug-qt-root",
+      "displayName": "Debug with QT_ROOT",
+      "description": "Debug build that finds Qt through the QT_ROOT environment variable.",
+      "inherits": "debug",
+      "binaryDir": "${sourceDir}/build/debug-qt-root",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "$env{QT_ROOT}"
+      }
+    },
+    {
+      "name": "release-qt-root",
+      "displayName": "Release with QT_ROOT",
+      "description": "Release build that finds Qt through the QT_ROOT environment variable.",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/release-qt-root",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "$env{QT_ROOT}"
+      }
+    },
+    {
+      "name": "windows-qt-mingw-debug",
+      "displayName": "Local Qt MinGW Debug",
+      "description": "Debug build using the Qt MinGW kit installed under C:/Qt.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mingw-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.11.1/mingw_64",
+        "CMAKE_MAKE_PROGRAM": "C:/Qt/Tools/Ninja/ninja.exe",
+        "CMAKE_C_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/g++.exe"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-qt-mingw-release",
+      "displayName": "Local Qt MinGW Release",
+      "description": "Release build using the Qt MinGW kit installed under C:/Qt.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/mingw-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.11.1/mingw_64",
+        "CMAKE_MAKE_PROGRAM": "C:/Qt/Tools/Ninja/ninja.exe",
+        "CMAKE_C_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/g++.exe"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Build Debug",
+      "configurePreset": "debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "release",
+      "displayName": "Build Release",
+      "configurePreset": "release",
+      "configuration": "Release"
+    },
+    {
+      "name": "debug-qt-root",
+      "displayName": "Build Debug with QT_ROOT",
+      "configurePreset": "debug-qt-root",
+      "configuration": "Debug"
+    },
+    {
+      "name": "release-qt-root",
+      "displayName": "Build Release with QT_ROOT",
+      "configurePreset": "release-qt-root",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-qt-mingw-debug",
+      "displayName": "Build Local Qt MinGW Debug",
+      "configurePreset": "windows-qt-mingw-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "windows-qt-mingw-release",
+      "displayName": "Build Local Qt MinGW Release",
+      "configurePreset": "windows-qt-mingw-release",
+      "configuration": "Release"
+    }
+  ]
+}
