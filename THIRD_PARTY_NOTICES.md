@@ -108,14 +108,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### DeepFilterNet and DeepFilterNet3
 
-This project lists DeepFilterNet and DeepFilterNet3 in the model selector as
-planned runtime integrations, but this build does not compile or distribute
-DeepFilterNet source code, model files, binaries, or Python/Rust packages.
+This project includes a runtime adapter for DeepFilterNet and DeepFilterNet3,
+but this repository does not compile or distribute DeepFilterNet source code,
+model files, binaries, or Python/Rust packages.
 
 - Upstream project: `https://github.com/Rikorose/DeepFilterNet`
 - Upstream license: dual MIT or Apache-2.0
 
-If a future build bundles DeepFilterNet code, model files, or binaries, include
+If a binary package bundles DeepFilterNet code, model files, or binaries, include
 the applicable MIT or Apache-2.0 license text from that upstream project.
 
 ### RFWhisper
@@ -157,8 +157,9 @@ Reference:
 - Your application code: MIT
 - RNNoise code linked into the app: preserve the RNNoise notice above
 - SpeexDSP code linked into the app: preserve the SpeexDSP notice above
-- DeepFilterNet/DeepFilterNet3 entries: not distributed yet; include upstream
-  MIT or Apache-2.0 notices if we later bundle them
+- DeepFilterNet/DeepFilterNet3 adapter: no upstream DeepFilterNet code is
+  distributed by this repo; include upstream MIT or Apache-2.0 notices if a
+  packaged build bundles the runtime or model files
 - RFWhisper: not included because direct integration would bring GPLv3 terms
 - Qt runtime libraries you may ship with the app: include the Qt license texts
   from your Qt installation/package and comply with the chosen Qt license

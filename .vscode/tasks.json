@@ -1,0 +1,165 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure Debug",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--preset",
+                "debug"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure Debug with QT_ROOT",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--preset",
+                "debug-qt-root"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Debug",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "debug"
+            ],
+            "dependsOn": "CMake: Configure Debug",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Debug with QT_ROOT",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "debug-qt-root"
+            ],
+            "dependsOn": "CMake: Configure Debug with QT_ROOT",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure Release",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--preset",
+                "release"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure Release with QT_ROOT",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--preset",
+                "release-qt-root"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Release",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "release"
+            ],
+            "dependsOn": "CMake: Configure Release",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Release with QT_ROOT",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "release-qt-root"
+            ],
+            "dependsOn": "CMake: Configure Release with QT_ROOT",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure Local Qt MinGW Debug",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--preset",
+                "windows-qt-mingw-debug"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Local Qt MinGW Debug",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "windows-qt-mingw-debug"
+            ],
+            "dependsOn": "CMake: Configure Local Qt MinGW Debug",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Configure Local Qt MinGW Release",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--preset",
+                "windows-qt-mingw-release"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build Local Qt MinGW Release",
+            "type": "shell",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "windows-qt-mingw-release"
+            ],
+            "dependsOn": "CMake: Configure Local Qt MinGW Release",
+            "problemMatcher": []
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: cl.exe build active file",
+            "command": "cl.exe",
+            "args": [
+                "/Zi",
+                "/EHsc",
+                "/nologo",
+                "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ],
+      "group": "build",
+            "detail": "Task generated by Debugger."
+        }
+    ]
+}

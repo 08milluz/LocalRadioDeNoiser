@@ -1,10 +1,10 @@
 #include "NoiseReducerFactory.h"
 
 #include "BypassNoiseReducer.h"
+#include "DeepFilterNetRuntimeReducer.h"
 #ifdef DENOISE_HAVE_SPEEXDSP
 #include "SpeexDspNoiseReducer.h"
 #endif
-#include "UnavailableNoiseReducer.h"
 #ifdef DENOISE_HAVE_RNNOISE
 #include "RnNoiseReducer.h"
 #endif
@@ -37,13 +37,13 @@ QVector<NoiseReducerDescriptor> availableNoiseReducers()
         {
             QStringLiteral("deepfilternet"),
             QStringLiteral("DeepFilterNet"),
-            QStringLiteral("Planned external/runtime integration. The upstream deep-filter tool is file-oriented; real-time app integration still needs a packaged runtime adapter."),
+            QStringLiteral("Runtime-loaded DeepFilterNet adapter. Uses libdeepfilter when available; set DENOISE_DF_LIB and DENOISE_DF_MODEL_DEEPFILTERNET."),
             true,
         },
         {
             QStringLiteral("deepfilternet3"),
             QStringLiteral("DeepFilterNet3"),
-            QStringLiteral("Planned external/runtime integration for the DeepFilterNet3 model family. Real-time app integration still needs a packaged runtime adapter."),
+            QStringLiteral("Runtime-loaded DeepFilterNet3 adapter. Uses libdeepfilter when available; set DENOISE_DF_LIB and DENOISE_DF_MODEL_DEEPFILTERNET3."),
             true,
         },
     };
@@ -68,17 +68,11 @@ std::unique_ptr<INoiseReducer> createNoiseReducer(const QString &id)
 #endif
 
     if (id == QStringLiteral("deepfilternet")) {
-        return std::make_unique<UnavailableNoiseReducer>(
-            QStringLiteral("deepfilternet"),
-            QStringLiteral("DeepFilterNet"),
-            QStringLiteral("DeepFilterNet is listed for planning, but this build does not include a real-time runtime adapter yet."));
+        return std::make_unique<DeepFilterNetRuntimeReducer>(DeepFilterNetRuntimeReducer::Model::DeepFilterNet);
     }
 
     if (id == QStringLiteral("deepfilternet3")) {
-        return std::make_unique<UnavailableNoiseReducer>(
-            QStringLiteral("deepfilternet3"),
-            QStringLiteral("DeepFilterNet3"),
-            QStringLiteral("DeepFilterNet3 is listed for planning, but this build does not include a real-time runtime adapter yet."));
+        return std::make_unique<DeepFilterNetRuntimeReducer>(DeepFilterNetRuntimeReducer::Model::DeepFilterNet3);
     }
 
     return nullptr;

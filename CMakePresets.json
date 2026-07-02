@@ -124,5 +124,71 @@
       "configurePreset": "windows-qt-mingw-release",
       "configuration": "Release"
     }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "displayName": "Test Debug",
+      "configurePreset": "debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Test Release",
+      "configurePreset": "release",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "debug-qt-root",
+      "displayName": "Test Debug with QT_ROOT",
+      "configurePreset": "debug-qt-root",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release-qt-root",
+      "displayName": "Test Release with QT_ROOT",
+      "configurePreset": "release-qt-root",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-qt-mingw-debug",
+      "displayName": "Test Local Qt MinGW Debug",
+      "configurePreset": "windows-qt-mingw-debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "windows-qt-mingw-release",
+      "displayName": "Test Local Qt MinGW Release",
+      "configurePreset": "windows-qt-mingw-release",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
   ]
 }

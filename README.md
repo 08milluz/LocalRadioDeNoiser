@@ -20,13 +20,15 @@ The first pass provides:
 - A denoiser interface with a bypass implementation.
 - Local RNNoise speech denoising for human voice audio.
 - Low-compute SpeexDSP noise suppression as a non-AI option.
-- DeepFilterNet and DeepFilterNet3 entries for future runtime integration.
+- Runtime-loaded DeepFilterNet and DeepFilterNet3 adapters.
 
 RNNoise support is enabled by default. CMake downloads the pinned RNNoise source and default model into the build directory, then compiles them into the app as a static library.
 
 SpeexDSP support is enabled by default. CMake downloads the pinned SpeexDSP source and compiles the preprocessor/noise suppressor into the app as a static library.
 
-DeepFilterNet and DeepFilterNet3 are visible in the model selector, but this build does not yet include a real-time runtime adapter for them. The upstream project currently documents `deep-filter` as a file-based command and LADSPA/PipeWire integration for real-time Linux use, so the app reports those models as unavailable for the active stream until we add a packaged cross-platform runtime path.
+DeepFilterNet and DeepFilterNet3 are visible in the model selector through a runtime-loaded adapter. The app does not require Rust or DeepFilterNet at build time. At runtime, set `DENOISE_DF_LIB` to a `libdeepfilter`/`deepfilter.dll` or `libdf`/`df.dll` built from DeepFilterNet's `libDF` C API, and set `DENOISE_DF_MODEL_DEEPFILTERNET3` or `DENOISE_DF_MODEL_DEEPFILTERNET` to the matching ONNX model tarball. The adapter also looks for the runtime library next to the app and for models in a `models` directory next to the app.
+
+The current DeepFilterNet runtime adapter uses the upstream `libDF` C API, which is based on the Rust/ONNX `tract` runtime and is CPU-oriented. GPU acceleration should be added as a separate backend, most likely through a Torch or ONNX Runtime provider path, so we can choose CUDA, DirectML, Core ML, or CPU depending on platform support without breaking the existing cross-platform build.
 
 RFWhisper is not included as a dependency because the upstream project is GPLv3. Keeping this project MIT-compatible means we should not directly copy or link RFWhisper code into this app.
 

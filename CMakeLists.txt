@@ -11,9 +11,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Multimedia)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Multimedia Test)
 
 qt_standard_project_setup()
+enable_testing()
 
 option(DENOISE_ENABLE_RNNOISE "Build with RNNoise speech denoising support" ON)
 option(DENOISE_ENABLE_SPEEXDSP "Build with SpeexDSP noise suppression support" ON)
@@ -121,10 +122,11 @@ qt_add_executable(DenoiseRfSignalApp
     src/audio/AudioController.cpp
     src/audio/AudioController.h
     src/denoise/BypassNoiseReducer.h
+    src/denoise/DeepFilterNetRuntimeReducer.cpp
+    src/denoise/DeepFilterNetRuntimeReducer.h
     src/denoise/INoiseReducer.h
     src/denoise/NoiseReducerFactory.cpp
     src/denoise/NoiseReducerFactory.h
-    src/denoise/UnavailableNoiseReducer.h
 )
 
 target_link_libraries(DenoiseRfSignalApp
@@ -151,6 +153,55 @@ if(DENOISE_ENABLE_SPEEXDSP)
     )
     target_compile_definitions(DenoiseRfSignalApp PRIVATE DENOISE_HAVE_SPEEXDSP=1)
     target_link_libraries(DenoiseRfSignalApp PRIVATE speexdsp)
+endif()
+
+qt_add_executable(DenoiseRfSignalTests
+    tests/TestNoiseReducers.cpp
+    src/denoise/BypassNoiseReducer.h
+    src/denoise/DeepFilterNetRuntimeReducer.cpp
+    src/denoise/DeepFilterNetRuntimeReducer.h
+    src/denoise/INoiseReducer.h
+    src/denoise/NoiseReducerFactory.cpp
+    src/denoise/NoiseReducerFactory.h
+)
+
+target_link_libraries(DenoiseRfSignalTests
+    PRIVATE
+        Qt6::Core
+        Qt6::Multimedia
+        Qt6::Test
+)
+
+if(DENOISE_ENABLE_RNNOISE)
+    target_sources(DenoiseRfSignalTests
+        PRIVATE
+            src/denoise/RnNoiseReducer.cpp
+            src/denoise/RnNoiseReducer.h
+    )
+    target_compile_definitions(DenoiseRfSignalTests PRIVATE DENOISE_HAVE_RNNOISE=1)
+    target_link_libraries(DenoiseRfSignalTests PRIVATE rnnoise)
+endif()
+
+if(DENOISE_ENABLE_SPEEXDSP)
+    target_sources(DenoiseRfSignalTests
+        PRIVATE
+            src/denoise/SpeexDspNoiseReducer.cpp
+            src/denoise/SpeexDspNoiseReducer.h
+    )
+    target_compile_definitions(DenoiseRfSignalTests PRIVATE DENOISE_HAVE_SPEEXDSP=1)
+    target_link_libraries(DenoiseRfSignalTests PRIVATE speexdsp)
+endif()
+
+if(WIN32)
+    add_test(
+        NAME DenoiseRfSignalTests
+        COMMAND
+            ${CMAKE_COMMAND} -E env
+            "PATH=$<TARGET_FILE_DIR:Qt6::Core>$<SEMICOLON>$ENV{PATH}"
+            $<TARGET_FILE:DenoiseRfSignalTests>
+    )
+else()
+    add_test(NAME DenoiseRfSignalTests COMMAND DenoiseRfSignalTests)
 endif()
 
 if(WIN32)
